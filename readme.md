@@ -65,7 +65,9 @@ The site is built as a data-driven static website that fetches villa data direct
 /
 ├── index.html           # Minimal HTML structure
 ├── css/styles.css       # All styling with variables at top
-├── js/app.js            # Data loading, Google Sheets parsing, and rendering
+├── js/
+│   ├── trips-config.js  # Multi-trip configuration (Google Sheets URLs and titles)
+│   └── app.js           # Data loading, Google Sheets parsing, and rendering
 ├── data/
 │   └── archive/         # Old static data files (no longer used)
 └── tools/
@@ -101,7 +103,7 @@ That's it! No copying, pasting, or file editing needed. The website fetches data
 **Google Sheets Setup:**
 1. Go to **File → Share → Publish to web** in your Google Sheet
 2. Choose "Entire Document" and click **Publish**
-3. Copy the sheet URL and paste it into `googleSheetsUrl` in [js/app.js:18](js/app.js#L18)
+3. Copy the sheet URL and add it to [js/trips-config.js](js/trips-config.js) (see "Managing Multiple Trips" below)
 
 **Google Sheets Column Structure:**
 
@@ -147,6 +149,60 @@ Add more link columns as needed (link_4, link_5, etc.). Leave empty if not neede
 - No frameworks or build tools needed
 - Converter tool available as backup for offline work
 
+### Managing Multiple Trips
+
+The site supports multiple trip configurations, making it reusable for different trips without duplicating code.
+
+**How it works:**
+- All trip configurations are defined in [js/trips-config.js](js/trips-config.js)
+- Each trip has a friendly name (e.g., `may2026`, `greece2026`)
+- Access different trips via URL parameter: `?trip=may2026`
+- No URL parameter = uses the default trip
+
+**Adding a new trip:**
+
+1. Open [js/trips-config.js](js/trips-config.js) in your editor
+2. Add a new trip to the `trips` object:
+   ```javascript
+   'greece2026': {
+     title: 'Greece August 2026',
+     googleSheetsUrl: 'https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID_HERE'
+   }
+   ```
+3. Save the file
+4. Access via URL: `https://your-site.com/?trip=greece2026`
+
+**Changing the default trip:**
+
+Edit the `default` property in [js/trips-config.js](js/trips-config.js):
+```javascript
+const TRIPS_CONFIG = {
+  default: 'greece2026',  // Changed from 'may2026'
+  trips: { ... }
+};
+```
+
+**URL Examples:**
+
+```
+# Default trip (no parameter)
+https://your-site.com/
+
+# Specific trip
+https://your-site.com/?trip=may2026
+https://your-site.com/?trip=greece2026
+
+# With price mode locked
+https://your-site.com/?trip=may2026&priceMode=villa
+```
+
+**Benefits:**
+- Single file to edit for all trips ([js/trips-config.js](js/trips-config.js))
+- Clean, shareable URLs with friendly trip names
+- Past trips remain accessible
+- No code duplication across trips
+- Can manage multiple concurrent trip plannings
+
 ### Testing Locally
 ```bash
 python3 -m http.server 8080
@@ -184,6 +240,7 @@ This is useful when sharing the site with different audiences who only need to s
 - Tested and working on both orientations
 
 ### Features
+- ✓ **Multi-trip support** - Define multiple trips in one config file, access via URL parameters
 - ✓ **Automated content updates** - Edit Google Sheet → Refresh website (no manual steps)
 - ✓ Photo-first card layout (3:2 aspect ratio)
 - ✓ Location tooltips with area ratings and descriptions

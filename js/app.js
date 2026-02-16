@@ -5,17 +5,36 @@
    ========================================================================== */
 
 // ==========================================================================
+// TRIP CONFIGURATION
+// ==========================================================================
+
+// Get active trip configuration from URL parameter or default
+function getActiveTripConfig() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const tripName = urlParams.get('trip') || TRIPS_CONFIG.default;
+
+  const tripConfig = TRIPS_CONFIG.trips[tripName];
+  if (!tripConfig) {
+    console.error(`Trip "${tripName}" not found in config. Using default trip "${TRIPS_CONFIG.default}".`);
+    return TRIPS_CONFIG.trips[TRIPS_CONFIG.default];
+  }
+
+  return tripConfig;
+}
+
+// Get active trip config from trips-config.js (loaded via URL parameter or default)
+const activeTripConfig = getActiveTripConfig();
+
+// ==========================================================================
 // CONFIGURATION
 // ==========================================================================
 
 const CONFIG = {
-  // Google Sheets URL - get this from your published sheet
-  // Instructions:
-  // 1. Open your Google Sheet
-  // 2. File → Share → Publish to web
-  // 3. Choose "Entire Document" and click Publish
-  // 4. Copy the URL and paste it below
-  googleSheetsUrl: 'https://docs.google.com/spreadsheets/d/1sB-0CUubMwKEb69M4-FS8MIrsU0misZdurImYb-2TqU',
+  // Google Sheets URL - now loaded from trips-config.js based on URL parameter
+  googleSheetsUrl: activeTripConfig.googleSheetsUrl,
+
+  // Page title - dynamically set based on trip
+  pageTitle: activeTripConfig.title,
 
   // Required fields for validation
   requiredFields: ['name', 'location', 'price', 'photo', 'hook', 'amenities']
@@ -711,6 +730,13 @@ function initializePriceToggle() {
 // ==========================================================================
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Set dynamic page title from trip config
+  document.title = CONFIG.pageTitle;
+  const pageHeader = document.querySelector('.page-title');
+  if (pageHeader) {
+    pageHeader.textContent = CONFIG.pageTitle;
+  }
+
   loadData().then(() => {
     initializeSortControls();
     initializeFilterControls();
