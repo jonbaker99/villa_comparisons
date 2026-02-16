@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Background Options — Villa Comparison</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #F5F5F5;
+      color: #2D2926;
+      line-height: 1.5;
+    }
+
+    /* Main Layout */
+    .demo-container {
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    .demo-header {
+      text-align: center;
+      margin-bottom: 2rem;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .demo-title {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      color: #2D2926;
+    }
+
+    .demo-subtitle {
+      font-size: 1rem;
+      color: #6B625A;
+      margin-bottom: 1rem;
+    }
+
+    .demo-instructions {
+      font-size: 0.875rem;
+      color: #9A928A;
+      background: white;
+      padding: 1rem;
+      border-radius: 8px;
+      border-left: 3px solid #C45D3E;
+    }
+
+    /* Dropdown Selector */
+    .selector-container {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 8px;
+      margin: 2rem auto;
+      max-width: 800px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .selector-label {
+      display: block;
+      font-weight: 600;
+      color: #2D2926;
+      margin-bottom: 0.75rem;
+      font-size: 0.9375rem;
+    }
+
+    .selector-wrapper {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .background-selector {
+      flex: 1;
+      min-width: 200px;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      font-family: 'Inter', system-ui, sans-serif;
+      border: 2px solid #E5DDD5;
+      border-radius: 6px;
+      background: white;
+      color: #2D2926;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+
+    .background-selector:hover {
+      border-color: #C45D3E;
+    }
+
+    .background-selector:focus {
+      outline: none;
+      border-color: #5B8A9A;
+      box-shadow: 0 0 0 3px rgba(91, 138, 154, 0.1);
+    }
+
+    /* Live Preview Area */
+    .live-preview {
+      margin: 2rem auto;
+      max-width: 1200px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .live-preview-header {
+      background: white;
+      padding: 1rem 1.5rem;
+      border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .live-preview-title {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 1.125rem;
+      color: #2D2926;
+      margin-bottom: 0.25rem;
+    }
+
+    .live-preview-color {
+      font-family: 'Monaco', 'Courier New', monospace;
+      font-size: 0.875rem;
+      color: #5B8A9A;
+    }
+
+    .live-preview-content {
+      padding: 3rem 2rem;
+      transition: background-color 0.3s ease;
+    }
+
+    .live-preview-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, 300px);
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    /* Background Classes */
+    .bg-warm-sand {
+      background: #F2EBE1;
+    }
+
+    .bg-sand-gradient {
+      background: linear-gradient(180deg, #F8F4EE 0%, #EDE5DA 100%);
+    }
+
+    .bg-rich-aegean {
+      background: #4A6B7A;
+    }
+
+    .bg-ft-color {
+      background: #FFF1E5;
+    }
+
+    /* Villa Card Styles */
+    .villa-card {
+      width: 300px;
+      background: #FFFFFF;
+      border-radius: 0;
+      box-shadow: 0 1px 3px rgba(45, 41, 38, 0.08);
+      transition: box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    .villa-card:hover {
+      box-shadow: 0 6px 20px rgba(45, 41, 38, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .villa-photo {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      overflow: hidden;
+      background: #F5F1ED;
+      border: 10px solid white;
+    }
+
+    .villa-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .villa-content {
+      padding: 1rem;
+    }
+
+    .villa-name {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: #2D2926;
+      margin-bottom: 0.25rem;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .villa-location {
+      color: #2D2926;
+      font-size: 0.875rem;
+      margin-bottom: 0.25rem;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 3px;
+    }
+
+    .villa-price {
+      font-size: 0.875rem;
+      font-weight: bold;
+      color: #2D2926;
+      margin-bottom: 1rem;
+    }
+
+    .villa-hook {
+      font-size: 0.875rem;
+      color: #2D2926;
+      line-height: 1.5;
+      margin-bottom: 0.5rem;
+    }
+
+    .villa-amenities {
+      font-size: 0.875rem;
+      color: #2D2926;
+      margin-bottom: 0.25rem;
+    }
+
+    .villa-links {
+      font-size: 0.875rem;
+      color: #2D2926;
+    }
+
+    .villa-links a {
+      color: #5B8A9A;
+      text-decoration: none;
+    }
+
+    .villa-links a:hover {
+      text-decoration: underline;
+    }
+
+    .link-separator {
+      margin: 0 0.5rem;
+      color: #9A928A;
+    }
+
+    @media (max-width: 768px) {
+      .demo-title {
+        font-size: 1.5rem;
+      }
+
+      .live-preview-cards {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+
+      .live-preview-content {
+        padding: 2rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-container">
+    <div class="demo-header">
+      <h1 class="demo-title">Background Options</h1>
+      <p class="demo-subtitle">Warm Sand (now live) • FT Color • Sand Gradient • Rich Aegean Blue</p>
+      <div class="demo-instructions">
+        <strong>Current selection:</strong> Warm Sand is now live on the main site. Use the dropdown below to compare with other background options including FT Color.
+      </div>
+    </div>
+
+    <!-- Dropdown Selector -->
+    <div class="selector-container">
+      <label class="selector-label">Choose a background to preview:</label>
+      <div class="selector-wrapper">
+        <select id="backgroundSelector" class="background-selector">
+          <option value="warm-sand" selected>Warm Sand (#F2EBE1) — Now Live ✓</option>
+          <option value="ft-color">FT Color (#FFF1E5)</option>
+          <option value="sand-gradient">Vertical Sand Gradient</option>
+          <option value="rich-aegean">Rich Aegean Blue (#4A6B7A)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Live Preview -->
+    <div class="live-preview">
+      <div class="live-preview-header">
+        <h2 class="live-preview-title" id="previewTitle">Warm Sand</h2>
+        <div class="live-preview-color" id="previewColor">#F2EBE1 • Now live on main site</div>
+      </div>
+      <div class="live-preview-content bg-warm-sand" id="livePreviewContent">
+        <div class="live-preview-cards" id="livePreviewCards">
+          <!-- Cards will be populated here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Background options data
+    const backgroundOptions = {
+      'warm-sand': {
+        title: 'Warm Sand',
+        color: '#F2EBE1',
+        description: 'Now live on main site',
+        className: 'bg-warm-sand'
+      },
+      'ft-color': {
+        title: 'FT Color',
+        color: '#FFF1E5',
+        description: 'Financial Times color',
+        className: 'bg-ft-color'
+      },
+      'sand-gradient': {
+        title: 'Vertical Sand Gradient',
+        color: 'Gradient',
+        description: 'Soft top-to-bottom fade',
+        className: 'bg-sand-gradient'
+      },
+      'rich-aegean': {
+        title: 'Rich Aegean Blue',
+        color: '#4A6B7A',
+        description: 'Deep Mediterranean sea',
+        className: 'bg-rich-aegean'
+      }
+    };
+
+    // Villa data (first 4 villas for demo)
+    const villas = [
+      {
+        name: "Villa Bini Mapa",
+        location: "Binibeca, Menorca",
+        price: "£2,900 per family inc flights",
+        hook: "Walk to sandy beach & restaurants in nice village",
+        photo: "https://www.redorka.com/wp-content/uploads/2022/11/Binibeca-324-06-web-scaled.jpg",
+        amenities: "Pool (not heated); big garden; A/C",
+        links: [
+          { label: "Website", url: "#" },
+          { label: "More info", url: "#" }
+        ]
+      },
+      {
+        name: "Villa Gerani",
+        location: "Porto Rafael, Sardinia",
+        price: "£3,300 per family inc flights",
+        hook: "Heated pool in lovely village with restaurants & nice beach",
+        photo: "https://villa-gerani.com/assets/images/c/villa-gerani-home-hausansicht-pool-2024-088b18ef.jpg",
+        amenities: "Heated pool, big garden, sea views",
+        links: [
+          { label: "Website", url: "#" },
+          { label: "Airbnb", url: "#" }
+        ]
+      },
+      {
+        name: "Dimora del Conicchio",
+        location: "Capalbio, Tuscany Coast",
+        price: "£2,400 per family inc flights",
+        hook: "Pool, tennis, football, table tennis; walk to town, drive to beaches",
+        photo: "https://media.vrbo.com/lodging/34000000/33980000/33972300/33972279/a421b9b4.jpg",
+        amenities: "Pool, Tennis court / football pitch, Table tennis, Darts, Table football",
+        links: [
+          { label: "Website", url: "#" },
+          { label: "VRBO (10/10 reviews)", url: "#" }
+        ]
+      },
+      {
+        name: "Bastidon",
+        location: "Giens Peninsula, Provence Coast",
+        price: "£2,500 per family inc flights",
+        hook: "Heated pool; 15 min walk to nice beach",
+        photo: "https://img.provenceholidays.com/1aee300c-b26f-4f56-8ed7-829df319dd00/1440w960c?sig=dcb012ca7bf704b6895f8148538ffc376b99c597029632779a666036dc733ac4",
+        amenities: "Heated pool, table football",
+        links: [
+          { label: "Website", url: "#" }
+        ]
+      }
+    ];
+
+    // Generate villa card HTML
+    function createVillaCard(villa) {
+      const linksHTML = villa.links.map((link, index) => {
+        const separator = index < villa.links.length - 1 ? '<span class="link-separator">|</span>' : '';
+        return `<a href="${link.url}">${link.label}</a>${separator}`;
+      }).join('');
+
+      return `
+        <div class="villa-card">
+          <div class="villa-photo">
+            <img src="${villa.photo}" alt="${villa.name}">
+          </div>
+          <div class="villa-content">
+            <h3 class="villa-name">${villa.name}</h3>
+            <div class="villa-location">${villa.location}</div>
+            <div class="villa-price">${villa.price}</div>
+            <p class="villa-hook">${villa.hook}</p>
+            <div class="villa-amenities">${villa.amenities}</div>
+            <div class="villa-links">${linksHTML}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Update live preview based on dropdown selection
+    function updateLivePreview(optionKey) {
+      const option = backgroundOptions[optionKey];
+      const previewContent = document.getElementById('livePreviewContent');
+      const previewTitle = document.getElementById('previewTitle');
+      const previewColor = document.getElementById('previewColor');
+
+      // Update header text
+      previewTitle.textContent = option.title;
+      previewColor.textContent = `${option.color} • ${option.description}`;
+
+      // Update background class
+      previewContent.className = 'live-preview-content';
+      previewContent.classList.add(option.className);
+    }
+
+    // Populate live preview cards
+    function populateLivePreviewCards() {
+      const container = document.getElementById('livePreviewCards');
+      container.innerHTML = villas.map(villa => createVillaCard(villa)).join('');
+    }
+
+    // Dropdown change handler
+    document.getElementById('backgroundSelector').addEventListener('change', (e) => {
+      updateLivePreview(e.target.value);
+    });
+
+    // Initialize
+    populateLivePreviewCards();
+    updateLivePreview('warm-sand');
+  </script>
+</body>
+</html>
