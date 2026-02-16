@@ -113,7 +113,8 @@ That's it! No copying, pasting, or file editing needed. The website fetches data
 | `villa_location` | Optional | Detailed location info | "Walking distance to beach" |
 | `area_rating` | Optional | Star rating for area (1-5) | "5" |
 | `area summary` | Optional | Area description for tooltip | "Binibeca is a whitewashed coastal village..." |
-| `price` | ✓ Yes | Price | "£3,300 per family inc flights" |
+| `price` | ✓ Yes | Price (per family) | "£3,300 per family inc flights" |
+| `villa_price` | Optional | Alternative price (per villa) | "£3,800 per villa inc flights" |
 | `photo` | ✓ Yes | Image URL or path | "https://..." or "img/villa.jpg" |
 | `amenities` | ✓ Yes | Comma-separated | "Pool, Garden, BBQ" |
 | `link_1_label` | Optional | First booking link label | "Website" |
@@ -165,6 +166,18 @@ python3 -m http.server 8080
 
 **Note:** The Google Sheets integration works on GitHub Pages - no additional configuration needed. Just make sure your Google Sheet remains published to web.
 
+### Sharing Locked Price Views
+
+You can share URLs that lock the price display to a specific mode:
+
+- **Normal URL** (toggle visible): `https://username.github.io/repo-name/`
+- **Locked to Villa Price** (toggle hidden): `https://username.github.io/repo-name/?priceMode=villa`
+- **Locked to Family Price** (toggle hidden): `https://username.github.io/repo-name/?priceMode=family`
+
+This is useful when sharing the site with different audiences who only need to see one pricing option.
+
+**Note:** The `villa_price` column in your Google Sheet must be populated for villa pricing to display.
+
 ### Mobile Optimization
 - **Landscape iPhone (667x375)**: 2 cards side-by-side
 - **Portrait mobile (375x667)**: Single column, easy scrolling
@@ -178,6 +191,7 @@ python3 -m http.server 8080
 - ✓ Three-group information architecture with strategic spacing
 - ✓ Unified color scheme (one text color + blue links)
 - ✓ Amenities field for quick scanning of key features
+- ✓ **Price toggle** - Switch between "Per Family" and "Per Villa" pricing (requires `villa_price` column)
 - ✓ Flexible booking links (unlimited URLs per villa with custom labels, inline with pipes)
 - ✓ Responsive mobile design (2 cards on landscape, 1 on portrait)
 - ✓ No build tools or frameworks
