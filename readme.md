@@ -222,15 +222,50 @@ python3 -m http.server 8080
 
 **Note:** The Google Sheets integration works on GitHub Pages - no additional configuration needed. Just make sure your Google Sheet remains published to web.
 
-### Sharing Locked Price Views
+### URL Parameters for Customization
 
-You can share URLs that lock the price display to a specific mode:
+You can customize the page display using URL parameters to create tailored views for different audiences.
 
-- **Normal URL** (toggle visible): `https://username.github.io/repo-name/`
-- **Locked to Villa Price** (toggle hidden): `https://username.github.io/repo-name/?priceMode=villa`
-- **Locked to Family Price** (toggle hidden): `https://username.github.io/repo-name/?priceMode=family`
+**Available Parameters:**
 
-This is useful when sharing the site with different audiences who only need to see one pricing option.
+| Parameter | Values | Default | Description |
+|-----------|--------|---------|-------------|
+| `trip` | Trip name (e.g., `may2026`) | Default trip from config | Selects which trip to display |
+| `priceMode` | `villa`, `family` | `family` | Locks price display mode and hides toggle |
+| `sortOrder` | `rating`, `area`, `price` | `rating` | Sets initial sort order on page load |
+| `showFilters` | `true`, `false` | `true` | Shows or hides filter controls |
+| `showSort` | `true`, `false` | `true` | Shows or hides sort controls |
+
+**URL Examples:**
+
+```
+# Default view (all controls visible, sorted by rating)
+https://username.github.io/repo-name/
+
+# Specific trip
+https://username.github.io/repo-name/?trip=may2026
+
+# Locked to Villa Price (toggle hidden)
+https://username.github.io/repo-name/?priceMode=villa
+
+# Sort by price on load
+https://username.github.io/repo-name/?sortOrder=price
+
+# Hide filters, show only villas
+https://username.github.io/repo-name/?showFilters=false
+
+# Clean viewing mode (all controls hidden)
+https://username.github.io/repo-name/?showFilters=false&showSort=false
+
+# Fully customized: specific trip, villa pricing, sorted by area, no controls
+https://username.github.io/repo-name/?trip=may2026&priceMode=villa&sortOrder=area&showFilters=false&showSort=false
+```
+
+**Use Cases:**
+- **Price-locked views**: Share with family members who only need one pricing option (`?priceMode=villa`)
+- **Pre-sorted views**: Show cheapest options first (`?sortOrder=price`)
+- **Simplified browsing**: Hide controls for less technical users (`?showFilters=false&showSort=false`)
+- **Custom combinations**: Create highly targeted views for specific audiences
 
 **Note:** The `villa_price` column in your Google Sheet must be populated for villa pricing to display.
 
@@ -241,6 +276,7 @@ This is useful when sharing the site with different audiences who only need to s
 
 ### Features
 - ✓ **Multi-trip support** - Define multiple trips in one config file, access via URL parameters
+- ✓ **URL customization** - Control sort order, hide/show filters and controls via URL parameters
 - ✓ **Automated content updates** - Edit Google Sheet → Refresh website (no manual steps)
 - ✓ Photo-first card layout (3:2 aspect ratio)
 - ✓ Location tooltips with area ratings and descriptions

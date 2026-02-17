@@ -737,11 +737,38 @@ document.addEventListener('DOMContentLoaded', () => {
     pageHeader.textContent = CONFIG.pageTitle;
   }
 
+  // Read URL parameters for display control
+  const urlSortOrder = getUrlParameter('sortOrder');
+  const urlShowFilters = getUrlParameter('showFilters');
+  const urlShowSort = getUrlParameter('showSort');
+
+  // Set initial sort mode from URL parameter if valid
+  if (urlSortOrder && ['rating', 'area', 'price'].includes(urlSortOrder)) {
+    currentSortMode = urlSortOrder;
+    currentSortReversed = false;
+  }
+
+  // Hide filter controls if requested
+  if (urlShowFilters === 'false') {
+    const filterWrapper = document.querySelector('.filter-controls-wrapper');
+    if (filterWrapper) {
+      filterWrapper.style.display = 'none';
+    }
+  }
+
+  // Hide sort controls if requested
+  if (urlShowSort === 'false') {
+    const sortWrapper = document.querySelector('.sort-controls-wrapper');
+    if (sortWrapper) {
+      sortWrapper.style.display = 'none';
+    }
+  }
+
   loadData().then(() => {
     initializeSortControls();
     initializeFilterControls();
     initializePriceToggle();
-    // Initialize the area button with arrow
-    updateSortButtons('area', false);
+    // Initialize sort buttons with current sort mode (fixes bug where 'area' was hardcoded)
+    updateSortButtons(currentSortMode, currentSortReversed);
   });
 });
